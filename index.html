@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مرافقي الصحي - متابعة شاملة لكبار السن</title>
+  <title>مرافقي الصحي (عرض تجريبي) - متابعة شاملة لكبار السن</title>
   <meta name="theme-color" content="#0d9488">
   <link rel="manifest" href="manifest.json">
   <style>
@@ -227,7 +227,7 @@
 <body>
 
 <header>
-  <h1>🩺 مرافقي الصحي</h1>
+  <h1>🩺 مرافقي الصحي <span style="font-size:0.85rem;font-weight:normal;">(تجريبي)</span></h1>
   <p>الأدوية، القراءات، البطاقة الطارئة، وتقرير الطبيب</p>
 </header>
 
@@ -439,7 +439,6 @@
   </div>
 </div>
 
-<!-- شريط الرعاية الإعلانية -->
 <!-- شريط الرعاية الإعلانية التجريبي (ثابت + نافذة تفاصيل) -->
 <div class="sponsor-bar" id="sponsorBarDemo">
   <div class="sponsor-text" onclick="openSponsorModal()" style="cursor:pointer;flex:1;">
@@ -450,7 +449,7 @@
     <button type="button" onclick="toggleSponsorDemo()" style="width:auto;padding:7px 9px;font-size:0.76rem;background:#334155;color:#e2e8f0;border-radius:8px;white-space:nowrap;">
       تبديل 🔄
     </button>
-    <a id="spWaBtn" class="sponsor-btn" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8B%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%88%D9%81%D8%B1%20%D8%AF%D9%88%D8%A7%D8%A1" target="_blank" rel="noopener noreferrer">
+    <a id="spWaBtn" class="sponsor-btn" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%88%D9%81%D8%B1%20%D8%AF%D9%88%D8%A7%D8%A1" target="_blank" rel="noopener noreferrer">
       واتساب 📲
     </a>
   </div>
@@ -472,15 +471,6 @@
     </div>
     <button type="button" class="btn-secondary" onclick="document.getElementById('sponsorModal').style.display='none'">إغلاق</button>
   </div>
-</div>
-
-  <div class="sponsor-text">
-    <strong>✨ مساحة رعاية متاحة (سوريا)</strong>
-    اعرض اسم مخبرك، صيدليتك، أو عيادتك هنا
-  </div>
-  <a class="sponsor-btn" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D8%B1%D8%A7%D9%81%D9%82%D9%8A%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A" target="_blank">
-    أعلن معنا 📲
-  </a>
 </div>
 
 <!-- نافذة إرشادات التثبيت لآيفون -->
@@ -589,7 +579,6 @@
     }
   }
 
-  // ---- الأدوية والمخزون والمنبّه ----
   function addMed() {
     const name = document.getElementById('medName').value.trim();
     const time = document.getElementById('medTime').value;
@@ -781,7 +770,6 @@
     }).join('');
   }
 
-  // ---- القراءات ----
   function addReading() {
     const sys = parseFloat(document.getElementById('bpSys').value) || null;
     const dia = parseFloat(document.getElementById('bpDia').value) || null;
@@ -846,7 +834,6 @@
     }).join('');
   }
 
-  // ---- التقرير الطبي المفصل ----
   function generateReportText() {
     const count = parseInt(document.getElementById('reportCount').value) || 10;
     const subset = readings.slice(0, count);
@@ -925,7 +912,6 @@
     });
   }
 
-  // ---- زر التثبيت الذكي ----
   let deferredPrompt = null;
   const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -962,91 +948,4 @@
       e.currentTarget.style.display = 'none';
     }
   }
-
-  // ---- نافذة حول التطبيق والحقوق ----
-  function openAboutModal() {
-    document.getElementById('aboutModal').style.display = 'flex';
-  }
-
-  function closeAboutModal(e) {
-    if (e.target.id === 'aboutModal') {
-      e.currentTarget.style.display = 'none';
-    }
-  }
-
-  window.addEventListener('appinstalled', () => {
-    document.getElementById('installBar').style.display = 'none';
-  });
-
-  showInstallBarIfNeeded();
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-
-  renderMeds();
-  renderReadings();
-  renderEmergencyCard();
-  updateReportPreview();
-  checkDueAlarms();
-  setInterval(checkDueAlarms, 30000);
-</script>
-</body>
-</html>
-const sponsorDemos = [
-  {
-    title: '💊 صيدلية الشفاء الحديثة',
-    sub: 'تأمين أدوية وتوصيل منزلي — اضغط للتفاصيل',
-    desc: 'خدمة استشارات دوائية، قياس ضغط وسكر مجاني، وتوصيل سريع لكبار السن ضمن المدينة.',
-    address: 'اللاذقية / دمشق — الشارع الرئيسي (مثال تجريبي)',
-    hours: 'يومياً من 8:30 صباحاً حتى 11:00 مساءً',
-    phone: '0985246293',
-    wa: '963985246293',
-    waText: 'مرحباً، أرغب بالاستفسار عن توفر دواء (عبر تطبيق مرافقي الصحي)'
-  },
-  {
-    title: '🔬 مخبر الأمل للتحاليل الطبية',
-    sub: 'تحاليل شاملة وسحب عينات منزلي — اضغط للتفاصيل',
-    desc: 'فحوصات السكر التراكمي، الدهون، الغدة، والفيتامينات مع إرسال النتائج عبر واتساب.',
-    address: 'ساحة المحافظة — بناء الأطباء الطابق الأول (مثال تجريبي)',
-    hours: 'السبت - الخميس: 8:00 صباحاً حتى 4:00 عصراً',
-    phone: '0985246293',
-    wa: '963985246293',
-    waText: 'مرحباً، أرغب بحجز موعد سحب عينة منزلي (عبر تطبيق مرافقي الصحي)'
-  }
-];
-
-let currentSponsorIdx = 0;
-
-function applySponsorDemo() {
-  const s = sponsorDemos[currentSponsorIdx];
-  document.getElementById('spTitle').textContent = s.title + ' (نموذج)';
-  document.getElementById('spSub').textContent = s.sub;
-  document.getElementById('spWaBtn').href = `https://wa.me/${s.wa}?text=${encodeURIComponent(s.waText)}`;
-
-  document.getElementById('smTitle').textContent = s.title;
-  document.getElementById('smDesc').textContent = s.desc;
-  document.getElementById('smAddress').textContent = s.address;
-  document.getElementById('smHours').textContent = s.hours;
-  document.getElementById('smPhone').textContent = s.phone;
-  document.getElementById('smCallBtn').href = `tel:${s.phone}`;
-  document.getElementById('smWaBtn').href = `https://wa.me/${s.wa}?text=${encodeURIComponent(s.waText)}`;
-}
-
-function toggleSponsorDemo() {
-  currentSponsorIdx = (currentSponsorIdx + 1) % sponsorDemos.length;
-  applySponsorDemo();
-}
-
-function openSponsorModal() {
-  document.getElementById('sponsorModal').style.display = 'flex';
-}
-
-function closeSponsorModal(e) {
-  if (e.target.id === 'sponsorModal') {
-    e.currentTarget.style.display = 'none';
-  }
-}
-
-applySponsorDemo();
 
