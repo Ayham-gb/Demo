@@ -440,7 +440,40 @@
 </div>
 
 <!-- شريط الرعاية الإعلانية -->
-<div class="sponsor-bar">
+<!-- شريط الرعاية الإعلانية التجريبي (ثابت + نافذة تفاصيل) -->
+<div class="sponsor-bar" id="sponsorBarDemo">
+  <div class="sponsor-text" onclick="openSponsorModal()" style="cursor:pointer;flex:1;">
+    <strong id="spTitle">💊 صيدلية الشفاء الحديثة (نموذج)</strong>
+    <span id="spSub">تأمين أدوية وتوصيل منزلي — اضغط للتفاصيل</span>
+  </div>
+  <div style="display:flex;gap:6px;align-items:center;">
+    <button type="button" onclick="toggleSponsorDemo()" style="width:auto;padding:7px 9px;font-size:0.76rem;background:#334155;color:#e2e8f0;border-radius:8px;white-space:nowrap;">
+      تبديل 🔄
+    </button>
+    <a id="spWaBtn" class="sponsor-btn" href="https://wa.me/963985246293?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8B%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%88%D9%81%D8%B1%20%D8%AF%D9%88%D8%A7%D8%A1" target="_blank" rel="noopener noreferrer">
+      واتساب 📲
+    </a>
+  </div>
+</div>
+
+<!-- نافذة تفاصيل الراعي -->
+<div id="sponsorModal" class="ios-modal" onclick="closeSponsorModal(event)">
+  <div class="ios-box" style="text-align:right;">
+    <h3 id="smTitle" style="margin:0 0 10px;color:#0f766e;"></h3>
+    <p id="smDesc" style="margin:0 0 10px;font-size:0.92rem;color:#334155;"></p>
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-size:0.88rem;line-height:1.8;margin-bottom:14px;">
+      <div><strong>📍 العنوان:</strong> <span id="smAddress"></span></div>
+      <div><strong>🕒 الدوام:</strong> <span id="smHours"></span></div>
+      <div><strong>📞 الهاتف:</strong> <span id="smPhone"></span></div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <a id="smCallBtn" href="#" style="flex:1;text-align:center;padding:12px;background:#0d9488;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📞 اتصال</a>
+      <a id="smWaBtn" href="#" target="_blank" rel="noopener noreferrer" style="flex:1;text-align:center;padding:12px;background:#25D366;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;">📲 واتساب</a>
+    </div>
+    <button type="button" class="btn-secondary" onclick="document.getElementById('sponsorModal').style.display='none'">إغلاق</button>
+  </div>
+</div>
+
   <div class="sponsor-text">
     <strong>✨ مساحة رعاية متاحة (سوريا)</strong>
     اعرض اسم مخبرك، صيدليتك، أو عيادتك هنا
@@ -960,3 +993,60 @@
 </script>
 </body>
 </html>
+const sponsorDemos = [
+  {
+    title: '💊 صيدلية الشفاء الحديثة',
+    sub: 'تأمين أدوية وتوصيل منزلي — اضغط للتفاصيل',
+    desc: 'خدمة استشارات دوائية، قياس ضغط وسكر مجاني، وتوصيل سريع لكبار السن ضمن المدينة.',
+    address: 'اللاذقية / دمشق — الشارع الرئيسي (مثال تجريبي)',
+    hours: 'يومياً من 8:30 صباحاً حتى 11:00 مساءً',
+    phone: '0985246293',
+    wa: '963985246293',
+    waText: 'مرحباً، أرغب بالاستفسار عن توفر دواء (عبر تطبيق مرافقي الصحي)'
+  },
+  {
+    title: '🔬 مخبر الأمل للتحاليل الطبية',
+    sub: 'تحاليل شاملة وسحب عينات منزلي — اضغط للتفاصيل',
+    desc: 'فحوصات السكر التراكمي، الدهون، الغدة، والفيتامينات مع إرسال النتائج عبر واتساب.',
+    address: 'ساحة المحافظة — بناء الأطباء الطابق الأول (مثال تجريبي)',
+    hours: 'السبت - الخميس: 8:00 صباحاً حتى 4:00 عصراً',
+    phone: '0985246293',
+    wa: '963985246293',
+    waText: 'مرحباً، أرغب بحجز موعد سحب عينة منزلي (عبر تطبيق مرافقي الصحي)'
+  }
+];
+
+let currentSponsorIdx = 0;
+
+function applySponsorDemo() {
+  const s = sponsorDemos[currentSponsorIdx];
+  document.getElementById('spTitle').textContent = s.title + ' (نموذج)';
+  document.getElementById('spSub').textContent = s.sub;
+  document.getElementById('spWaBtn').href = `https://wa.me/${s.wa}?text=${encodeURIComponent(s.waText)}`;
+
+  document.getElementById('smTitle').textContent = s.title;
+  document.getElementById('smDesc').textContent = s.desc;
+  document.getElementById('smAddress').textContent = s.address;
+  document.getElementById('smHours').textContent = s.hours;
+  document.getElementById('smPhone').textContent = s.phone;
+  document.getElementById('smCallBtn').href = `tel:${s.phone}`;
+  document.getElementById('smWaBtn').href = `https://wa.me/${s.wa}?text=${encodeURIComponent(s.waText)}`;
+}
+
+function toggleSponsorDemo() {
+  currentSponsorIdx = (currentSponsorIdx + 1) % sponsorDemos.length;
+  applySponsorDemo();
+}
+
+function openSponsorModal() {
+  document.getElementById('sponsorModal').style.display = 'flex';
+}
+
+function closeSponsorModal(e) {
+  if (e.target.id === 'sponsorModal') {
+    e.currentTarget.style.display = 'none';
+  }
+}
+
+applySponsorDemo();
+
